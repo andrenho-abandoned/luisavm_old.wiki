@@ -55,7 +55,8 @@ Will generate the following executable:
 |`00AE`|`68 65 6C 6C 6F` | `.strtab`: `hello` |
 ||
 |`00B3`|`01`         |`.symtab`: symbol `hello` is local            |
-|`00B4`|`00 00 00`   |`.symtab`: unused                             |
+|`00B4`|`03`         |`.symtab`: section `.rodata`                  |
+|`00B5`|`00 00`      |`.symtab`: unused                             |
 |`00B7`|`00 00 00 00`|`.symtab`: index for string `hello` is `0x00` |
 |`00BB`|`05 00 00 00`|`.symtab`: string length `hello` is `5`       |
 ||

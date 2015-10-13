@@ -7,14 +7,14 @@ The file is composed by a header, a section list, and the sections.
 ### Header 
 
 |||
-|--------|----------------------|
-|`00..03`| `0x7F T R F`         |
-|`04`    | TRF version (`0x01`) |
-|`05`    | CPU version (`0x00`) |
+|--------|-------------------------------------------------------------------------|
+|`00..03`| `0x7F T R F`                                                            |
+|`04`    | TRF version (`0x01`)                                                    | 
+|`05`    | CPU version (`0x01`)                                                    |
 |`06`    | File type (`0` = object, `1` = executable, `2` = kernel, `3` = library) |
-|`07`    | Reserved             |
-|`08..0B`| Entry point          |
-|`0C..0F`| Reserved             |
+|`07`    | Reserved                                                                |
+|`08..0B`| Entry point                                                             |
+|`0C..0F`| Reserved                                                                |
 
 ### Section list
 
@@ -45,9 +45,10 @@ Each record in section `.symtab` is defined like this:
 |||
 |--------|----------------------------------------------------------------------|
 |`00`    | Symbol type (`0` - global, `1` - local, `2` - extern, `3` - pending) |
-|`01..03`| Unused                                                               |
+|`01`    | Section (`0` - .text, `1` - .bss, `2` - .data, `3` - .rodata         |
+|`02..03`| Unused                                                               |
 |`04..07`| String index                                                         |
-|`08..0B`| Size                                                                 |
+|`08..0B`| String length                                                        |
 
 Each record in section `.relloc` is defined like this:
 
