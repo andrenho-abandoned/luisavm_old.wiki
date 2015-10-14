@@ -17,7 +17,7 @@ Will generate the following executable:
 |Position|Data|Description|
 |--------|----|-----------|
 |`0000`|`7F 54 52 46` | Header              |
-|`0004`|`01 00`       | TRF and CPU version |
+|`0004`|`01 01`       | TRF and CPU version |
 |`0006`|`01`          | Executable          |
 |`0007`|`00`          | Reserved            |
 |`0008`|`00 00 00 00` | Entry point         |
@@ -60,5 +60,5 @@ Will generate the following executable:
 |`00B7`|`00 00 00 00`|`.symtab`: index for string `hello` is `0x00` |
 |`00BB`|`05 00 00 00`|`.symtab`: string length `hello` is `5`       |
 ||
-|`00BF`|`05 00 00 00`|`.relloc`: offset for `hello` in `.text` is `0x05` |
-|`00C3`|`00 00 00 00`|`.relloc`: index `0` in symbol table               |
+|`00BF`|`05 00 00 00`|`.relloc`: offset for reference to `hello` in `.text` is `0x05` |
+|`00C3`|`00 00 00 00`|`.relloc`: index `0` in symbol table                            |
