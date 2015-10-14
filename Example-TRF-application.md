@@ -23,21 +23,21 @@ Will generate the following executable:
 |`0008`|`00 00 00 00` | Entry point         |
 |`000C`|`00 00 00 00` | Reserved            |
 ||
-|`0010`|`74 00 00 00`| `.text` position    |
+|`0010`|`90 00 00 00`| `.text` position    |
 |`0014`|`1E 00 00 00`| `.text` size        |
 |`0018`|`00 00 00 00`| `.bss` position     |
 |`001C`|`00 00 00 00`| `.bss` size         |
 |`0020`|`00 00 00 00`| `.data` position    |
 |`0024`|`00 00 00 00`| `.data` size        |
-|`0028`|`92 00 00 00`| `.rodata` position  |
+|`0028`|`AE 00 00 00`| `.rodata` position  |
 |`002C`|`06 00 00 00`| `.rodata` size      |
-|`0030`|`98 00 00 00`| `.comment` position |
+|`0030`|`B4 00 00 00`| `.comment` position |
 |`0034`|`16 00 00 00`| `.comment` size     |
-|`0038`|`AE 00 00 00`| `.strtab` position  |
+|`0038`|`CA 00 00 00`| `.strtab` position  |
 |`003C`|`05 00 00 00`| `.strtab` size      |
-|`0040`|`B3 00 00 00`| `.symtab` position  |
+|`0040`|`CF 00 00 00`| `.symtab` position  |
 |`0044`|`0C 00 00 00`| `.symtab` size      |
-|`0048`|`BF 00 00 00`| `.reloc` position   |
+|`0048`|`DB 00 00 00`| `.reloc` position   |
 |`004C`|`08 00 00 00`| `.reloc` size       |
 |`0050`|`00 00 00 00`| `.debug` position   |
 |`0054`|`00 00 00 00`| `.debug` size       |
