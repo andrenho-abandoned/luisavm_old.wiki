@@ -45,7 +45,7 @@ Each record in section `.symtab` is defined like this:
 |||
 |--------|----------------------------------------------------------------------|
 |`00`    | Symbol type (`0` - global, `1` - local, `2` - extern, `3` - pending) |
-|`01`    | Section (`0` - .text, `1` - .bss, `2` - .data, `3` - .rodata         |
+|`01`    | Section (`0` - .text, `1` - .bss, `2` - .data, `3` - .rodata)        |
 |`02..03`| Unused                                                               |
 |`04..07`| String index                                                         |
 |`08..0B`| String length                                                        |
