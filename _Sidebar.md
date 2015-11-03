@@ -1,6 +1,6 @@
 ## Machine documentation
 
-* Memory map (contains the memory address for each device)
+* [Memory map](https://github.com/andrenho/tinyvm/wiki/Memory-map) (contains the memory address for each device)
 * CPU
 * MMU
 * Devices
