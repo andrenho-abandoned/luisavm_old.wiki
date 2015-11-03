@@ -1,6 +1,6 @@
 Welcome to the TinyVM wiki!
 
-TinyVM is a computer emulator for new architecture. This architecture has the following characteristics:
+TinyVM is a computer emulator for its own architecture. This architecture has the following characteristics:
 
 * 32-bit
 * Pluggable architecture (creation of new modules as "devices")
