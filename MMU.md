@@ -23,3 +23,16 @@ The MMU controls how the memory is accessed. The MMU area goes from `0xF000_0400
 |`F000_0404` |Last error       |See error table below| R/W  |`MMU_ERROR `      |
 |`F000_0408..F000_040B`|Physical memory size | Total physical memory size| R | `MMU_PHY_SIZE` |
 |`F000_040C..F000_040F`|VMEM register | See [virtual memory](https://github.com/andrenho/tinyvm/wiki/Virtual-memory)| R/W |`MMU_VMEM`|
+
+# Errors
+
+If an error happens during a MMU operation, the interrupt defined in `MMU_INTERRUPT` will be called, and MMU_ERROR will contain one of the following:
+
+| MMU_ERROR value | Constant | Explanation         | Can happen in physical mode? | Can happend in virtual mode? |
+|-----------------|----------|---------------------|------------------------------|------------------------------|
+| `0x00` | MMU_NO_ERRORS     | No errors happened                      | Yes | Yes |
+| `0x01` | MMU_OUT_OF_BOUNDS | Memory addressed above the memory size  | Yes | No  |
+| `0x04` | MMU_PAGE_FAULT    | Memory position is not paged            | No  | Yes |
+| `0x08` | MMU_UNAUTH_WRITE  | Tried to write read-only memory address | No  | Yes |
+| `0x10` | MMU_UNAUTH_EXEC   | Tried to load non-executable memory address for execution | No | Yes |
+| `0x20` | MMU_UNAUTH_ACCESS | Tried to access supervisor only memory address in used mode | No | Yes |
