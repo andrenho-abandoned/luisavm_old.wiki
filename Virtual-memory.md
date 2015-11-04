@@ -14,7 +14,7 @@ The image below illustrates how the logical access works. The VMEM register cont
 
 The way the access works is exemplified below.
 
-![](http://i.imgur.com/lka0F28.png)
+![](http://i.imgur.com/t2sgY11.png)
 
 The VMEM register can be changed every time the OS changes the active process. This way, each process can have its own memory.
 
