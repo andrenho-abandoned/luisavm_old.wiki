@@ -8,7 +8,7 @@ It is possible to access the memory indirectly (logically) via Virtual Memory. S
 
 # Device memory (above `0xF000_0000`)
 
-Memory positions above `0xF000_0000` will access the devices' memories. This means that the maximum addressable space for RAM is 3GB. See [Memory map](https://github.com/andrenho/tinyvm/wiki/Memory-map) for the details on which device will use each block of memory.
+Memory positions above `0xF000_0000` will access the devices' memories. This means that the maximum addressable space for RAM is 3GB. See [[Memory map]] for the details on which device will use each block of memory.
 
 # The MMU
 
@@ -22,7 +22,7 @@ The MMU controls how the memory is accessed. The MMU area goes from `0xF000_0400
 |`F000_0403` |Supervisor mode  |Active when `!= 0x00`| R/W  |`MMU_SUPERVISOR`  |
 |`F000_0404` |Last error       |See error table below| R/W  |`MMU_ERROR `      |
 |`F000_0408..F000_040B`|Physical memory size | Total physical memory size| R | `MMU_PHY_SIZE` |
-|`F000_040C..F000_040F`|VMEM register | See [virtual memory](https://github.com/andrenho/tinyvm/wiki/Virtual-memory)| R/W |`MMU_VMEM`|
+|`F000_040C..F000_040F`|VMEM register | See [[virtual memory]] | R/W |`MMU_VMEM`|
 
 # Errors
 
