@@ -25,7 +25,7 @@ The flags (FL) are the following;
 
 # Instructions
 
-Instructions can be classified in one of 6 types: data movement, logic, math, floating point math, jumps and stack.
+Instructions can be classified in one of 6 types: data movement, logic, integer math, floating point math, jumps and stack.
 
 ## Data movement
 
@@ -38,6 +38,48 @@ Moves data from one memory location / register to another. The commands are `mov
 Execute logic operations. The result is always stored in the register of the first operand. Commands are `or`, `xor`, `and`, `shl` (shift left), `shr` (shift right) and `not`.
 
 ![](http://i.imgur.com/K8CrbQd.png)
+
+## Integer math
+
+Does integer mathematical operations. The result is always stored in the register of the first operand. Commands are `add` (sum), `sub` (subtraction), `cmp` (subtraction, but only set the flags), `mul` (multiplication), `idiv` (integer division), `mod` (modulo), `inc` (increment) and `dec` (decrement).
+
+![](http://i.imgur.com/atDvtqo.png)
+
+`cmp` is usually used right before a branch to set the branch condition.
+
+## Floating point math
+
+Does integer mathematical operations. The result is always stored in the register of the first operand. Commands are `add` (sum), `sub` (subtraction), `cmp` (subtraction, but only set the flags), `mul` (multiplication) and `div` (division).
+
+![](http://i.imgur.com/MU9qbsP.png)
+
+## Jumps
+
+Jumps or branches to a specific position based (or not) in a condition set by the flags. The commands are:
+
+| Command | Meaning                   | Side effects |
+|---------|---------------------------|--------------|
+| bz      | Branch if zero            |
+| bnz     | Branch if not zero        |
+| bneg    | Branch if negative        |
+| bpos    | Branch if positive        |
+| bv      | Branch if overflow        |
+| bnv     | Branch if not overflow    |
+| by      | Branch if carry           |
+| bny     | Branch if not carry       |
+| jmp     | Unconditional jump (goto) |
+| jsr     | Jump to subroutine        | Return position is pushed into stack |
+| ret     | Return from subroutine    | Return position is popped from stack |
+| sys     | Call kernel system call   | Return position is pushed into stack, supervisor mode is activated |
+| iret    | Return from system call   | Return position is popped from stack, supervisor mode is revoked   |
+
+![](http://i.imgur.com/0tOErWH.png)
+
+## Stack
+
+Do operation in stack. Both `push` and `pop` can have `b`, `w` and `d` suffixes to identify the size to be pushed/popped from stack. `push.a` and `pop.a` pushes/pops all registers into the stack, except for `A`.
+
+![](http://i.imgur.com/P5mL1F1.png)
 
 # Initialization
 
