@@ -6,7 +6,13 @@ It is possible to activate the memory indirectly through **Virtual Memory**. In 
 
 # Memory address translation
 
-![](http://i.imgur.com/nEHax93.png)
+The image below illustrates how the logical access works. The VMEM register contains the **Page directory** address. The page directory points to multiple page tables, and the page table points to a page in memory. 
+
+![](http://http://i.imgur.com/FdSk1Cj.png)
+
+The way the access works is exemplified below.
+
+![](http://i.imgur.com/lka0F28.png)
 
 # Activating the Virtual Memory
 
