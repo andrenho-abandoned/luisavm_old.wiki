@@ -3,6 +3,7 @@
 * [Memory map](https://github.com/andrenho/tinyvm/wiki/Memory-map) (contains the memory address for each device)
 * [CPU](https://github.com/andrenho/tinyvm/wiki/CPU)
 * [MMU](https://github.com/andrenho/tinyvm/wiki/MMU)
+  * [Virtual memory](https://github.com/andrenho/tinyvm/wiki/Virtual-memory)
 * Devices
   * [System controller](https://github.com/andrenho/tinyvm/wiki/System-controller)
   * [Video controller](https://github.com/andrenho/tinyvm/wiki/Video-controller)
