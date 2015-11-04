@@ -87,3 +87,4 @@ When initialized, the CPU will contain `0x0` on all registers, except for `PC`, 
 
 # Interrupts
 
+When a interruption happens, the next instruction address is stored in the stack, the supervisor mode is activated, and PC is changed to the address in the interrupt index (see [[memory map]]).
