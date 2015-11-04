@@ -6,8 +6,8 @@ It is possible to activate the memory indirectly through **Virtual Memory**. In 
 
 If virtual memory is active, then the access is done logically (see below). The virtual memory can be activated by setting the 17h bit of the VMEM, like this:
 
-    movd    A, [VMEM]         ; fetch the VMEM register
-    or      A, (1 << 16)      ; set the 16h bit
-    movd    [VMEM], A         ; store the VMEM register
+    movd    A, [MMU_VMEM]         ; fetch the VMEM register
+    or      A, (1 << 16)          ; set the 16h bit
+    movd    [MMU_VMEM], A         ; store the VMEM register
 
 The first 16 bytes of the VMEM point to the memo
