@@ -14,12 +14,12 @@ The way the access works is exemplified below.
 
 ![](http://i.imgur.com/lka0F28.png)
 
+The VMEM register can be changed every time the OS changes the active process. This way, each process can have its own memory.
+
 # Activating the Virtual Memory
 
 If virtual memory is active, then the access is done logically (see below). The virtual memory can be activated by setting the 17h bit of the VMEM, like this:
 
-    movd    A, [MMU_VMEM]         ; fetch the VMEM register
-    or      A, (1 << 16)          ; set the 17h bit
-    movd    [MMU_VMEM], A         ; store the VMEM register
+    movd    [MMU_VMEM], (1 << 16) | 0xFAB
 
-The first 16 bytes of the VMEM point to the memo
+This will activate the Virtual Memory, and will set the memory page to `0xFAB`.
