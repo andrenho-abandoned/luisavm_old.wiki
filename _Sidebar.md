@@ -5,7 +5,6 @@
 * [[MMU]]
   * [[Virtual memory]]
 * Devices
-  * [[System controller]]
   * [[Video]]
   * [[Disk controller]]
   * [[Keyboard]]
