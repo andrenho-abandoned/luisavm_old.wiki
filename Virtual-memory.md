@@ -4,6 +4,8 @@ It is possible to activate the memory indirectly through **Virtual Memory**. In 
 * It is possible to establish different permissions for different memory pages. A page, for example, might be only accessible by the kernel;
 * It is possible to create pages outside of the memory, thus allowing more memory to be addressable than what is available in the device.
 
+Each page contains `0x1000` bytes (4 kB, or 4096 bytes).
+
 # Memory address translation
 
 The image below illustrates how the logical access works. The VMEM register contains the **Page directory** address. The page directory points to multiple page tables, and the page table points to a page in memory. 
