@@ -17,6 +17,6 @@ Example: read 512 bytes from the disk #0 position 0x1234 into memory position 0x
     movd   0x1234, [DSK_POS]
     movd   512, [DSK_SZ]
     movd   0xABCD, [DSK_MEM]
-    movb   1, DSK_RUN
+    movb   1, [DSK_RUN]
 
 It is important to notice that, in the emulator, the disk images are auto-expandable. The disk will grow when a byte is written, but if a byte is read from a position higher than the size of the image, it will return `0x00` but will not grow the image.
