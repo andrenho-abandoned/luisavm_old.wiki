@@ -16,17 +16,17 @@ The MMU controls how the memory is accessed. The MMU area goes from `0xF000_0400
 
 | Position   | Name            | Description         | Type |Constant name     |
 |------------|-----------------|---------------------|------|------------------|
-|`F000_0400` |Device type      |`0x05` - MMU         |  R   |`MMU_DEVICE_TYPE` |
-|`F000_0401` |MMU version      |`0x00`               |  R   |`MMU_VERSION`     |
-|`F000_0402` |Interrupt number |Set the interrupt used by the MMU when an error ocurrs| W | `MMU_INTERRUPT` |
-|`F000_0403` |Supervisor mode  |Active when `!= 0x00`| R/W  |`MMU_SUPERVISOR`  |
-|`F000_0404` |Last error       |See error table below| R/W  |`MMU_ERROR `      |
-|`F000_0408..F000_040B`|Physical memory size | Total physical memory size| R | `MMU_PHY_SIZE` |
-|`F000_040C..F000_040F`|VMEM register | See [[virtual memory]] | R/W |`MMU_VMEM`|
-|`F000_0410..F000_0413`|Copy memory (origin) | Copy memory parameter (origin address) | R/W | `MMU_MCPY_ORIG` |
-|`F000_0414..F000_0417`|Copy memory (destination) | Copy memory parameter (destination address) | R/W | `MMU_MCPY_DEST` |
-|`F000_0418..F000_0419`|Copy memory (size) | Copy memory parameter (size) | R/W | `MMU_MCPY_SZ` |
-|`F000_0419`|Copy memory (execute) | Run memory copy | W | `MMU_MCPY` |
+|`F000_0000` |Device type      |`0x01` - MMU         |  R   |`MMU_DEVICE_TYPE` |
+|`F000_0001` |MMU version      |`0x00`               |  R   |`MMU_VERSION`     |
+|`F000_0002` |Interrupt number |Set the interrupt used by the MMU when an error ocurrs| W | `MMU_INTERRUPT` |
+|`F000_0003` |Supervisor mode  |Active when `!= 0x00`| R/W  |`MMU_SUPERVISOR`  |
+|`F000_0004` |Last error       |See error table below| R/W  |`MMU_ERROR `      |
+|`F000_0008..F000_040B`|Physical memory size | Total physical memory size| R | `MMU_PHY_SIZE` |
+|`F000_000C..F000_040F`|VMEM register | See [[virtual memory]] | R/W |`MMU_VMEM`|
+|`F000_0010..F000_0413`|Copy memory (origin) | Copy memory parameter (origin address) | R/W | `MMU_MCPY_ORIG` |
+|`F000_0014..F000_0417`|Copy memory (destination) | Copy memory parameter (destination address) | R/W | `MMU_MCPY_DEST` |
+|`F000_0018..F000_0419`|Copy memory (size) | Copy memory parameter (size) | R/W | `MMU_MCPY_SZ` |
+|`F000_0019`|Copy memory (execute) | Run memory copy | W | `MMU_MCPY` |
 
 # Errors
 
