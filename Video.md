@@ -27,8 +27,8 @@ If text mode is chosen, then the following registers are also avaliable:
 
 | Position             | Name              | Description                          | Type |Constant name     |
 |----------------------|-------------------|--------------------------------------|------|------------------|
-|`F000_0104..F000_0105`| Number of lines   | Number of lines                      |  R   | VD_NLINES        |
-|`F000_0106..F000_0107`| Number of columns | Number of columns                    |  R   | VD_NCOLUMNS      |
+|`F000_0104..F000_0105`| Number of lines   | Number of lines                      |  R   | `VD_NLINES`      |
+|`F000_0106..F000_0107`| Number of columns | Number of columns                    |  R   | `VD_NCOLUMNS`    |
 
 The VRAM data, in text mode, contains the following:
 
