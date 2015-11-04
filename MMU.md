@@ -17,8 +17,9 @@ The MMU controls how the memory is accessed. The MMU area goes from `0xF000_0400
 | Position   | Name            | Description         | Type |Constant name     |
 |------------|-----------------|---------------------|------|------------------|
 |`F000_0400` |Device type      |`0x05` - MMU         |  R   |`MMU_DEVICE_TYPE` |
-|`F000_0401` |Interrupt number |Set the interrupt used by the MMU when an error ocurrs| W | `MMU_INTERRUPT` |
-|`F000_0402` |Supervisor mode  |Active when `!= 0x00`| R/W  |`MMU_SUPERVISOR`  |
-|`F000_0403` |Last error       |See error table below| R/W  |`MMU_ERROR `      |
-|`F000_0404..F000_0407`|Physical memory size | Total physical memory size| R | `MMU_PHY_SIZE` |
-|`F000_0408..F000_040B`|VMEM register | See [virtual memory](https://github.com/andrenho/tinyvm/wiki/Virtual-memory)| R/W |`MMU_VMEM`|
+|`F000_0401` |MMU version      |`0x00`               |  R   |`MMU_VERSION`     |
+|`F000_0402` |Interrupt number |Set the interrupt used by the MMU when an error ocurrs| W | `MMU_INTERRUPT` |
+|`F000_0403` |Supervisor mode  |Active when `!= 0x00`| R/W  |`MMU_SUPERVISOR`  |
+|`F000_0404` |Last error       |See error table below| R/W  |`MMU_ERROR `      |
+|`F000_0408..F000_040B`|Physical memory size | Total physical memory size| R | `MMU_PHY_SIZE` |
+|`F000_040C..F000_040F`|VMEM register | See [virtual memory](https://github.com/andrenho/tinyvm/wiki/Virtual-memory)| R/W |`MMU_VMEM`|
