@@ -6,6 +6,8 @@ It is possible to activate the memory indirectly through **Virtual Memory**. In 
 
 # Memory address translation
 
+![](http://i.imgur.com/nEHax93.png)
+
 # Activating the Virtual Memory
 
 If virtual memory is active, then the access is done logically (see below). The virtual memory can be activated by setting the 17h bit of the VMEM, like this:
