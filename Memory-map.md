@@ -8,7 +8,8 @@ This memory map contains shows the addressable memory in TinyVM. Addresses below
 | [[Video]] controller                      | 256 bytes | `F000_0100` |
 | [[Disk controller]]                       | 256 bytes | `F000_0200` |
 | [[Keyboard]] controller                   | 256 bytes | `F000_0300` |
-| [[Other controllers|Implementing new devices]] | 1 MB | `F000_0400` | 
+| Reserved                                  |      1 kB | `F000_0400` |
+| [[Other controllers|Implementing new devices]] | 1 MB | `F000_0800` | 
 |                                           |           |             |
 | [[Video]] RAM                             |      4 MB | `F001_0500` |
 | Other devices RAM                         |    251 MB | `F042_9100` |
