@@ -14,6 +14,7 @@
 
 * [[TinyFS]] - filesystem format
 * [[TRF format]] (Tiny Relocatable Format) - libraries and executables
+  * [[Example TRF application]]
 
 ## Utilities documentation
 
