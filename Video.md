@@ -8,7 +8,8 @@ The video controller contains the following registers:
 |`F000_0101`           | Device version  | `0x00`                               |  R   | `VD_VERSION`     |
 |`F000_0102`           | Interrupt number | Set the interrupt when the the screen is resized | R/W | `VD_INTERRUPT` |
 |`F000_0103`           | Video mode      | Set video mode - see below           |  R/W | `VD_MODE`        |
-
+||||
+|`F000_01E0..F000_01FF`|Device name | `TINY VIDEO CTRL v0` | R | `VD_DEV_NAME` |
 
 # Video modes
 
