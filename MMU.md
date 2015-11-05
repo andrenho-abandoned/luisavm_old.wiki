@@ -50,7 +50,7 @@ If an error happens during a MMU operation, the interrupt defined in `MMU_INTERR
 
 The MMU can fast copy a block of memory (`memcpy`). It is called by filling the parameters MMU_MCPY_ORIG, MMU_MCPY_DEST and MMU_MCPY_SZ, and setting MMU_MCPY to 0x1. Example: copy 256 bytes from 0x1234 to 0xABCD:
 
-    movd    0x1234, [MMU_MCPY_ORIG]
-    movd    0xABCD, [MMU_MCPY_DEST]
-    movd    256, [MMU_MCPY_SZ]
-    movb    1, [MMU_CPY]
+    movd    [MMU_MCPY_ORIG], 0x1234
+    movd    [MMU_MCPY_DEST], 0xABCD
+    movd    [MMU_MCPY_SZ], 256
+    movb    [MMU_CPY], 1
