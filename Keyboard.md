@@ -11,4 +11,6 @@ The keyboard controller contain the following fields:
 |`F000_0304..F000_0305`| Key             | Return value 1 (key pressed / released)   | R | `KBD_KEY`  |
 |`F000_0306`           | Event           | Return value 2 (0x1 - pressed, 0x2 - released) | R | `KBD_EVENT` |
 ||||
+|`F000_00D8..F000_00DB`|Device special RAM position | Fixed `0x0000_0000` | R ||
+|`F000_00DC..F000_00DF`|Device special RAM size | Fixed `0x0000_0000` | R ||
 |`F000_03E0..F000_03FF`|Device name | `TINY KEYBOARD CTRL v0` | R | `KBD_DEV_NAME` |
