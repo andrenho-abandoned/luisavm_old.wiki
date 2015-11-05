@@ -42,7 +42,7 @@ Each record in section `.symtab` is defined like this:
 
 |||
 |--------|--------------------------------------------|
-|`00`    | Symbol type (???)                          |
+|`00`    | Symbol type (`0` - global, `1` - local, `2` - extern, `3` - pending) |
 |`01`    | Symbol reference index (`FF` = undefined ) |
 |`02..03`| String index                               |
 |`04..07`| Size                                       |
