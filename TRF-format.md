@@ -75,25 +75,27 @@ Will generate the following executable:
 |`0004`|`01 00`      | TRF and CPU version |
 |`0006`|`01`         | Executable          |
 |`0007`|`00`         | Reserved            |
-|`0008`|`00 00 00 00 00 00 00 00` | Entry point |
-|`0010`|`00 00 00 00 00 00 00 00` | Reserved |
+|`0008`|`00 00 00 00` | Entry point |
+|`000C`|`00 00 00 00` | Reserved |
 ||
-|`0018`|`00 00 00 00`| `.text` position    |
-|`0000`|`00 00 00 00`| `.text` size        |
-|`0000`|`00 00 00 00`| `.bss` position     |
-|`0000`|`00 00 00 00`| `.bss` size         |
-|`0000`|`00 00 00 00`| `.data` position    |
-|`0000`|`00 00 00 00`| `.data` size        |
-|`0000`|`00 00 00 00`| `.rodata` position  |
-|`0000`|`00 00 00 00`| `.rodata` size      |
-|`0000`|`00 00 00 00`| `.comment` position |
-|`0000`|`00 00 00 00`| `.comment` size     |
-|`0000`|`00 00 00 00`| `.strtab` position  |
-|`0000`|`00 00 00 00`| `.strtab` size      |
-|`0000`|`00 00 00 00`| `.symtab` position  |
-|`0000`|`00 00 00 00`| `.symtab` size      |
-|`0000`|`00 00 00 00`| `.reloc` position   |
-|`0000`|`00 00 00 00`| `.reloc` size       |
-|`0000`|`00 00 00 00`| `.debug` position   |
-|`0000`|`00 00 00 00`| `.debug` size       |
-|`0000`|`9..F`| reserved                             |
+|`0010`|`00 00 00 00`| `.text` position    |
+|`0014`|`00 00 00 00`| `.text` size        |
+|`0018`|`00 00 00 00`| `.bss` position     |
+|`001C`|`00 00 00 00`| `.bss` size         |
+|`0020`|`00 00 00 00`| `.data` position    |
+|`0024`|`00 00 00 00`| `.data` size        |
+|`0028`|`00 00 00 00`| `.rodata` position  |
+|`002C`|`00 00 00 00`| `.rodata` size      |
+|`0030`|`00 00 00 00`| `.comment` position |
+|`0034`|`00 00 00 00`| `.comment` size     |
+|`0038`|`00 00 00 00`| `.strtab` position  |
+|`003C`|`00 00 00 00`| `.strtab` size      |
+|`0040`|`00 00 00 00`| `.symtab` position  |
+|`0044`|`00 00 00 00`| `.symtab` size      |
+|`0048`|`00 00 00 00`| `.reloc` position   |
+|`004C`|`00 00 00 00`| `.reloc` size       |
+|`0050`|`00 00 00 00`| `.debug` position   |
+|`0054`|`00 00 00 00`| `.debug` size       |
+|`0058`|`9..F`| reserved                             |
+||
+|`0074`|
