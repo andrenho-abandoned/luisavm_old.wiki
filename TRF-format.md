@@ -58,13 +58,16 @@ Each record in section `.relloc` is defined like this:
 
 The following imaginary application:
 
-    .section .text
-        movd      [MMU_MCPY_ORIG], 0x1234
-        movd      [MMU_MCPY_DEST], 0xABCD
-        movd      [MMU_MCPY_SZ], 256
+        .entry   main
+        .section .text
+    main:
+        movd      [MMU_MCPY_ORIG], hello
+        movd      [MMU_MCPY_DEST], [VD_TEXT]
+        movd      [MMU_MCPY_SZ], 6
         movb      [MMU_CPY], 1
 
-    .section .data
+        .section .data
+    hello:
         .ascii    "Hello!"
 
 Will generate the following executable:
@@ -98,4 +101,4 @@ Will generate the following executable:
 |`0054`|`00 00 00 00`| `.debug` size       |
 |`0058`|`9..F`| reserved                             |
 ||
-|`0074`|
+|`0074`|`2A 10 00 00 F0 00 00 00 00`|`.text`: movd [MMU_MCPY_ORIG], hello|
