@@ -43,9 +43,9 @@ Each record in section `.symtab` is defined like this:
 |||
 |--------|----------------------------------------------------------------------|
 |`00`    | Symbol type (`0` - global, `1` - local, `2` - extern, `3` - pending) |
-|`01`    | Unused                                                               |
-|`02..03`| String index                                                         |
-|`04..07`| Size                                                                 |
+|`01..03`| Unused                                                               |
+|`04..07`| String index                                                         |
+|`08..0B`| Size                                                                 |
 
 Each record in section `.relloc` is defined like this:
 
@@ -74,12 +74,12 @@ Will generate the following executable:
 
 |Position|Data|Description|
 |--------|----|-----------|
-|`0000`|`7F 54 52 46`| Header              |
-|`0004`|`01 00`      | TRF and CPU version |
-|`0006`|`01`         | Executable          |
-|`0007`|`00`         | Reserved            |
-|`0008`|`00 00 00 00` | Entry point |
-|`000C`|`00 00 00 00` | Reserved |
+|`0000`|`7F 54 52 46` | Header              |
+|`0004`|`01 00`       | TRF and CPU version |
+|`0006`|`01`          | Executable          |
+|`0007`|`00`          | Reserved            |
+|`0008`|`00 00 00 00` | Entry point         |
+|`000C`|`00 00 00 00` | Reserved            |
 ||
 |`0010`|`74 00 00 00`| `.text` position    |
 |`0014`|`1E 00 00 00`| `.text` size        |
@@ -94,9 +94,9 @@ Will generate the following executable:
 |`0038`|`AE 00 00 00`| `.strtab` position  |
 |`003C`|`05 00 00 00`| `.strtab` size      |
 |`0040`|`B3 00 00 00`| `.symtab` position  |
-|`0044`|`00 00 00 00`| `.symtab` size      |
-|`0048`|`00 00 00 00`| `.reloc` position   |
-|`004C`|`00 00 00 00`| `.reloc` size       |
+|`0044`|`0C 00 00 00`| `.symtab` size      |
+|`0048`|`BF 00 00 00`| `.reloc` position   |
+|`004C`|`08 00 00 00`| `.reloc` size       |
 |`0050`|`00 00 00 00`| `.debug` position   |
 |`0054`|`00 00 00 00`| `.debug` size       |
 |`0058`|`00 00 00 00 ...`|reserved       |
@@ -112,8 +112,10 @@ Will generate the following executable:
 ||
 |`00AE`|`68 65 6C 6C 6F` | `.strtab`: `hello` |
 ||
-|`00B3`|`01`|`.symtab`: symbol `hello` is local |
-|`00B4`|`00`|`.symtab`: unused                  |
-|`00B5`|`00 00 00 00 00 00 00 00`|`.symtab`: index for string `hello` is `0x00`|
-|`00BD`|`05 00 00 00 00 00 00 00`|`.symtab`: string length `hello` is `5`|
+|`00B3`|`01`         |`.symtab`: symbol `hello` is local            |
+|`00B4`|`00 00 00`   |`.symtab`: unused                             |
+|`00B7`|`00 00 00 00`|`.symtab`: index for string `hello` is `0x00` |
+|`00BB`|`05 00 00 00`|`.symtab`: string length `hello` is `5`       |
 ||
+|`00BF`|`05 00 00 00`|`.relloc`: offset for `hello` in `.text` is `0x05` |
+|`00C3`|`00 00 00 00`|`.relloc`: index `0` in symbol table               |
