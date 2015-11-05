@@ -12,6 +12,8 @@ Disk access is controlled via the disk controller. Of particular interest are th
 |`F000_0210`           | Disk number     | Parameter 1 (disk number)            |  R/W | `DSK_NUMBER`      |
 |`F000_0211`           | Execute         | Run command (`0x1` - read, `0x2` - write) |W| `DSK_RUN`         |
 ||||
+|`F000_00D8..F000_00DB`|Device special RAM position | Fixed `0x0000_0000` | R ||
+|`F000_00DC..F000_00DF`|Device special RAM size | Fixed `0x0000_0000` | R ||
 |`F000_02E0..F000_02FF`|Device name | `TINY DISK CTRL v0` | R | `DSK_DEV_NAME` |
 
 Example: read 512 bytes from the disk #0 position 0x1234 into memory position 0xABCD:
