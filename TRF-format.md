@@ -63,7 +63,7 @@ The following imaginary application:
     main:
         movd      [MMU_MCPY_ORIG], hello
         movd      [MMU_MCPY_DEST], [VD_TEXT]
-        movd      [MMU_MCPY_SZ], 6
+        movw      [MMU_MCPY_SZ], 6
         movb      [MMU_CPY], 1
 
         .section .data
@@ -99,6 +99,9 @@ Will generate the following executable:
 |`004C`|`00 00 00 00`| `.reloc` size       |
 |`0050`|`00 00 00 00`| `.debug` position   |
 |`0054`|`00 00 00 00`| `.debug` size       |
-|`0058`|`9..F`| reserved                             |
+|`0058`|`9..F`| |`00 00...`|reserved       |
 ||
 |`0074`|`2A 10 00 00 F0 00 00 00 00`|`.text`: `movd [MMU_MCPY_ORIG], hello`|
+|`007D`|`2C 14 00 00 F0 00 00 02 F0`|`.text`: `movd [MMU_MCPY_DEST], [VD_TEXT]`|
+|`0085`|`2A 18 00 00 F0 06 00`      |`.text`: `movw [MMU_MCPY_SZ], 6`|
+|`008C`|`22 1A 00 00 F0 01`         |`.text`: `movb [MMU_MCPY], 1`|
