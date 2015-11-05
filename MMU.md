@@ -29,6 +29,8 @@ The MMU controls how the memory is accessed. The MMU area goes from `0xF000_0400
 |`F000_0018..F000_0419`|Copy memory (size) | Copy memory parameter (size) | R/W | `MMU_MCPY_SZ` |
 |`F000_0019`|Copy memory (execute) | Run memory copy | W | `MMU_MCPY` |
 ||||
+|`F000_00D8..F000_00DB`|Device special RAM position | Fixed `0x0000_0000` | R ||
+|`F000_00DC..F000_00DF`|Device special RAM size | Fixed `0x41_8C00` | R ||
 |`F000_00E0..F000_00FF`|Device name | `TINYMMU v0` | R | `MMU_DEV_NAME` |
 
 # Errors
