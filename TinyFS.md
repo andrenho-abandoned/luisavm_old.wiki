@@ -45,3 +45,25 @@ Where:
 |  date modified | Entry modification date, in Unix format          |
 |  filename      | Variable length field, containing the file name without zero terminator |
 
+
+# Special sectors
+
+The following sectors have special meaning:
+
+|Cluster|Sector| Description                               |
+|-------|------|-------------------------------------------|
+|   0   |   1  | Disk information                          | 
+|   0   |   2  | Root sector (sector of the directory `/`) |
+
+The disk information will contain the following records:
+
+| Bytes  | Description                                     |
+|--------|-------------------------------------------------|
+|`00..03`| Filesystem format (`0x00` = tinyfs)             |
+|`04..07`| Boot sector (if `0x00`, then disk not bootable) |
+|`08..0F`| Disk maximum size, in bytes                     |
+|`10..17`| Disk used space, in bytes                       |
+|`18..2F`| Disk name                                       |
+|`30..33`| Size of the root sector                         |
+|`34..37`| Root sector creation date                       |
+|`38..3B`| Root sector modification date                   |
