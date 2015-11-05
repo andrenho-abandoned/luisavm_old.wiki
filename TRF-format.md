@@ -101,4 +101,4 @@ Will generate the following executable:
 |`0054`|`00 00 00 00`| `.debug` size       |
 |`0058`|`9..F`| reserved                             |
 ||
-|`0074`|`2A 10 00 00 F0 00 00 00 00`|`.text`: movd [MMU_MCPY_ORIG], hello|
+|`0074`|`2A 10 00 00 F0 00 00 00 00`|`.text`: `movd [MMU_MCPY_ORIG], hello`|
