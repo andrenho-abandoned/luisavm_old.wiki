@@ -26,4 +26,4 @@ The device should be implemented as a shared library, and must respond to the fo
     void    device_ram_set8(uint32_t position, uint8_t data);
     void    device_ram_get8(uint32_t position);
 
-Notice that the addresses are always relative to the beginning of the registers or device RAM. So, if the address `A8` is requested, and the machine puts this device in the position `F000_AF00`, this means that the CPU requested the address `F000_AFA8`.
+Notice that the addresses are always relative to the beginning of the registers or device RAM. So, if the address `0xA8` is requested, and the machine puts this device in the position `0xF000_AF00`, this means that the CPU requested the address `0xF000_AFA8`.
