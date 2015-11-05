@@ -53,3 +53,47 @@ Each record in section `.relloc` is defined like this:
 |--------|-----------------------|
 |`00..03`| Offset in `.text`     |
 |`04..07`| Index in symbol table |
+
+# Example
+
+The following imaginary application:
+
+    .section .text
+        movd      [MMU_MCPY_ORIG], 0x1234
+        movd      [MMU_MCPY_DEST], 0xABCD
+        movd      [MMU_MCPY_SZ], 256
+        movb      [MMU_CPY], 1
+
+    .section .data
+        .ascii    "Hello!"
+
+Will generate the following executable:
+
+|Position|Data|Description|
+|--------|----|-----------|
+|`0000`|`7F 54 52 46`| Header              |
+|`0004`|`01 00`      | TRF and CPU version |
+|`0006`|`01`         | Executable          |
+|`0007`|`00`         | Reserved            |
+|`0008`|`00 00 00 00 00 00 00 00` | Entry point |
+|`0010`|`00 00 00 00 00 00 00 00` | Reserved |
+||
+|`0018`|`00 00 00 00`| `.text` position    |
+|`0000`|`00 00 00 00`| `.text` size        |
+|`0000`|`00 00 00 00`| `.bss` position     |
+|`0000`|`00 00 00 00`| `.bss` size         |
+|`0000`|`00 00 00 00`| `.data` position    |
+|`0000`|`00 00 00 00`| `.data` size        |
+|`0000`|`00 00 00 00`| `.rodata` position  |
+|`0000`|`00 00 00 00`| `.rodata` size      |
+|`0000`|`00 00 00 00`| `.comment` position |
+|`0000`|`00 00 00 00`| `.comment` size     |
+|`0000`|`00 00 00 00`| `.strtab` position  |
+|`0000`|`00 00 00 00`| `.strtab` size      |
+|`0000`|`00 00 00 00`| `.symtab` position  |
+|`0000`|`00 00 00 00`| `.symtab` size      |
+|`0000`|`00 00 00 00`| `.reloc` position   |
+|`0000`|`00 00 00 00`| `.reloc` size       |
+|`0000`|`00 00 00 00`| `.debug` position   |
+|`0000`|`00 00 00 00`| `.debug` size       |
+|`0000`|`9..F`| reserved                             |
