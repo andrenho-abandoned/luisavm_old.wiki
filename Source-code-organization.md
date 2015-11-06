@@ -8,6 +8,7 @@ The source code is organized in the following directories:
 | `/host/tas`    | TinyVM assembler                             |
 | `/host/tlink`  | TinyVM linker                                |
 | `/host/trflib` | Library for creating TRF files               |
+|||
 | `/guest`       | Guest (TinyVM) application sources           |
 | `/guest/bios`  | TinyVM BIOS                                  |
 | `/guest/tinyos`| TinyOS (Operating system for TinyVM)         |
