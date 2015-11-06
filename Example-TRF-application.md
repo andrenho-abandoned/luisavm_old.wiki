@@ -1,14 +1,14 @@
 The following imaginary application:
 
-        .entry   main
-        .section .text
+        .entry    main
+        .section  TEXT
     main:
         movd      [MMU_MCPY_ORIG], hello
         movd      [MMU_MCPY_DEST], [VD_TEXT]
         movw      [MMU_MCPY_SZ], 6
         movb      [MMU_CPY], 1
 
-        .section .data
+        .section  DATA
     hello:
         .ascii    "Hello!"
 
