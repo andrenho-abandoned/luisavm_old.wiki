@@ -1,3 +1,5 @@
+# _This documentation is out of date!_
+
 Welcome to the TinyVM wiki!
 
 TinyVM is a computer emulator for its own architecture. This architecture has the following characteristics:
